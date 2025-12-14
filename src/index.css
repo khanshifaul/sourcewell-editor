@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+/* ReLab Editor - Standalone CSS */
+
+/* ========================================
+   CSS Custom Properties (Variables)
+   ======================================== */
+:root {
+    /* Colors */
+    --relab-primary: #6366f1;
+    --relab-primary-light: #818cf8;
+    --relab-primary-lighter: #a5b4fc;
+    --relab-primary-dark: #4f46e5;
+
+    --relab-bg: #ffffff;
+    --relab-text: #111827;
+    --relab-text-muted: #6b7280;
+    --relab-border: #e5e7eb;
+    --relab-border-focus: #d1d5db;
+
+    --relab-toolbar-bg: rgba(255, 255, 255, 0.9);
+    --relab-toolbar-border: rgba(229, 231, 235, 0.8);
+
+    --relab-button-bg: transparent;
+    --relab-button-hover-bg: #f1f5f9;
+    --relab-button-active-bg: #eef2ff;
+    --relab-button-active-text: #6366f1;
+    --relab-button-active-border: rgba(99, 102, 241, 0.1);
+
+    /* Spacing */
+    --relab-spacing-xs: 0.25rem;
+    --relab-spacing-sm: 0.5rem;
+    --relab-spacing-md: 0.75rem;
+    --relab-spacing-lg: 1rem;
+    --relab-spacing-xl: 1.5rem;
+
+    /* Border Radius */
+    --relab-radius-sm: 0.375rem;
+    --relab-radius-md: 0.5rem;
+    --relab-radius-lg: 0.75rem;
+
+    /* Shadows */
+    --relab-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --relab-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --relab-shadow-focus: 0 0 0 4px rgba(99, 102, 241, 0.1);
+
+    /* Transitions */
+    --relab-transition: all 0.2s ease-in-out;
+}
+
+/* ========================================
+   Editor Container
+   ======================================== */
+.relab-editor {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid var(--relab-border);
+    border-radius: var(--relab-radius-lg);
+    background-color: var(--relab-bg);
+    color: var(--relab-text);
+    box-shadow: var(--relab-shadow-sm);
+    transition: var(--relab-transition);
+}
+
+.relab-editor:focus-within {
+    border-color: var(--relab-primary);
+    box-shadow: var(--relab-shadow-focus);
+}
+
+/* ========================================
+   Toolbar
+   ======================================== */
+.relab-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--relab-spacing-xs);
+    padding: var(--relab-spacing-sm);
+    border-bottom: 1px solid var(--relab-toolbar-border);
+    background-color: var(--relab-toolbar-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    /* overflow-x: auto;  -- Removed to allow dropdowns to float out */
+    /* scrollbar-width: none; -- Removed */
+    flex-wrap: wrap;
+    /* Allow wrapping on small screens */
+    overflow: visible;
+    /* Essential for dropdowns */
+    border-top-left-radius: var(--relab-radius-lg);
+    border-top-right-radius: var(--relab-radius-lg);
+    /* Firefox */
+}
+
+
+
+.relab-toolbar__group {
+    display: flex;
+    align-items: center;
+    gap: var(--relab-spacing-xs);
+}
+
+.relab-toolbar__divider {
+    width: 1px;
+    height: 1.5rem;
+    background-color: var(--relab-border);
+    margin: 0 var(--relab-spacing-sm);
+}
+
+/* ========================================
+   Toolbar Button
+   ======================================== */
+.relab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--relab-spacing-sm);
+    background-color: var(--relab-button-bg);
+    color: var(--relab-text-muted);
+    border: none;
+    border-radius: var(--relab-radius-md);
+    cursor: pointer;
+    transition: var(--relab-transition);
+    font-size: 0.875rem;
+    line-height: 1;
+}
+
+.relab-btn:hover {
+    background-color: var(--relab-button-hover-bg);
+    color: var(--relab-text);
+}
+
+.relab-btn:active {
+    transform: scale(0.95);
+}
+
+.relab-btn--active {
+    background-color: var(--relab-button-active-bg);
+    color: var(--relab-button-active-text);
+    box-shadow: 0 0 0 1px var(--relab-button-active-border);
+}
+
+/* ========================================
+   Editor Content Area
+   ======================================== */
+.relab-editor__content {
+    flex: 1;
+    overflow: auto;
+    padding: var(--relab-spacing-lg);
+    padding-left: 4.5rem;
+    /* Space for drag handles */
+    min-height: 300px;
+}
+
+.relab-editable {
+    outline: none;
+    max-width: none;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    caret-color: var(--relab-primary);
+}
+
+.relab-editable * {
+    caret-color: inherit;
+}
+
+/* Placeholder */
+.relab-editable[data-slate-placeholder]:empty::before {
+    content: attr(data-slate-placeholder);
+    color: var(--relab-text-muted);
+    opacity: 0.5;
+    pointer-events: none;
+    position: absolute;
+}
+
+/* ========================================
+   Typography Elements
+   ======================================== */
+.relab-editable h1,
+.relab-editable h2,
+.relab-editable h3,
+.relab-editable h4,
+.relab-editable h5,
+.relab-editable h6 {
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 1.5rem 0 0.5rem 0;
+}
+
+.relab-editable h1 {
+    font-size: 2rem;
+}
+
+.relab-editable h2 {
+    font-size: 1.5rem;
+}
+
+.relab-editable h3 {
+    font-size: 1.25rem;
+}
+
+.relab-editable p {
+    margin: 0.5rem 0;
+}
+
+.relab-editable ul {
+    list-style-type: disc;
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.relab-editable ol {
+    list-style-type: decimal;
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.relab-editable li {
+    margin: 0.25rem 0;
+}
+
+.relab-editable a {
+    color: var(--relab-primary);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.relab-editable a:hover {
+    color: var(--relab-primary-dark);
+}
+
+.relab-editable img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.relab-editable code {
+    background-color: #f3f4f6;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.875em;
+}
+
+.relab-editable strong {
+    font-weight: 700;
+}
+
+.relab-editable em {
+    font-style: italic;
+}
+
+.relab-editable u {
+    text-decoration: underline;
+}
+
+.relab-editable s {
+    text-decoration: line-through;
+}
+
+/* ========================================
+   Drag & Drop Styles
+   ======================================== */
+.relab-drag-handle {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.relab-block-wrapper:hover .relab-drag-handle {
+    opacity: 1;
+}
+
+.relab-drag-handle:active {
+    cursor: grabbing;
+}
+
+.relab-drop-indicator {
+    height: 2px;
+    background-color: var(--relab-primary);
+    margin: 0.25rem 0;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.relab-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.opacity-100 {
+    opacity: 1 !important;
+}
+
+/* Added styles for Drag and Drop */
+
+/* Added styles for Drag and Drop */
+.relab-block-wrapper {
+    position: relative;
+    /* ensure wrapper doesn't collapse */
+    min-height: 1px;
+}
+
+.relab-block-wrapper.opacity-50 {
+    opacity: 0.5;
+}
